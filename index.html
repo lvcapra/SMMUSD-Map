@@ -54,7 +54,7 @@
         }
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[34.005973391942575,-118.49314999416498],[34.017948407673856,-118.47908923320338]]);
+        }).fitBounds([[34.009753814551665,-118.49126727798216],[34.01360703953508,-118.47968649014354]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -136,32 +136,32 @@
         var bounds_group = new L.featureGroup([]);
         function setBounds() {
         }
-        map.createPane('pane_LACounty_Aerial_0');
-        map.getPane('pane_LACounty_Aerial_0').style.zIndex = 400;
-        var layer_LACounty_Aerial_0 = L.tileLayer('https://cache.gis.lacounty.gov/cache/rest/services/LACounty_Cache/LACounty_Aerial_2014/MapServer/tile/{z}/{y}/{x}', {
-            pane: 'pane_LACounty_Aerial_0',
+        map.createPane('pane_LACounty_Aerial2025_0');
+        map.getPane('pane_LACounty_Aerial2025_0').style.zIndex = 400;
+        var layer_LACounty_Aerial2025_0 = L.tileLayer('https://svc.pictometry.com/Image/BCC27E3E-766E-CE0B-7D11-AA4760AC43ED/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&LAYER=PICT-LARIAC7--v4xEhjyxAL&STYLE=default&FORMAT=image/png&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}', {
+            pane: 'pane_LACounty_Aerial2025_0',
             opacity: 1.0,
             attribution: '',
             minZoom: 1,
             maxZoom: 28,
             minNativeZoom: 0,
-            maxNativeZoom: 20
+            maxNativeZoom: 30
         });
-        layer_LACounty_Aerial_0;
-        map.addLayer(layer_LACounty_Aerial_0);
-        map.createPane('pane_SMMUSDSiteTiles_1');
-        map.getPane('pane_SMMUSDSiteTiles_1').style.zIndex = 401;
-        var layer_SMMUSDSiteTiles_1 = L.tileLayer('https://gis.mrcapra.com/sitephotos/{z}/{x}/{y}.png', {
-            pane: 'pane_SMMUSDSiteTiles_1',
+        layer_LACounty_Aerial2025_0;
+        map.addLayer(layer_LACounty_Aerial2025_0);
+        map.createPane('pane_LACounty_AerialPostPalisadesFire_1');
+        map.getPane('pane_LACounty_AerialPostPalisadesFire_1').style.zIndex = 401;
+        var layer_LACounty_AerialPostPalisadesFire_1 = L.tileLayer('https://svc.pictometry.com/Image/BCC27E3E-766E-CE0B-7D11-AA4760AC43ED/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&LAYER=PICT-LARIAC8--pGc1fsJ6vr&STYLE=default&FORMAT=image/png&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}', {
+            pane: 'pane_LACounty_AerialPostPalisadesFire_1',
             opacity: 1.0,
             attribution: '',
             minZoom: 1,
             maxZoom: 28,
-            minNativeZoom: 14,
-            maxNativeZoom: 19
+            minNativeZoom: 0,
+            maxNativeZoom: 30
         });
-        layer_SMMUSDSiteTiles_1;
-        map.addLayer(layer_SMMUSDSiteTiles_1);
+        layer_LACounty_AerialPostPalisadesFire_1;
+        map.addLayer(layer_LACounty_AerialPostPalisadesFire_1);
         function pop_Sites_2(feature, layer) {
             layer.on({
                 mouseout: function(e) {
@@ -330,8 +330,8 @@
         var overlaysTree = [
             {label: 'Assets_v2<br /><table><tr><td style="text-align: center;"><img src="legend/Assets_v2_3_FunctionalTurf0.png" /></td><td>Functional Turf</td></tr><tr><td style="text-align: center;"><img src="legend/Assets_v2_3_NonFunctionalTurf1.png" /></td><td>Non-Functional Turf</td></tr><tr><td style="text-align: center;"><img src="legend/Assets_v2_3_Synthetic2.png" /></td><td>Synthetic</td></tr></table>', layer: layer_Assets_v2_3},
             {label: '<img src="legend/Sites_2.png" /> Sites', layer: layer_Sites_2},
-            {label: "SMMUSD Site Tiles", layer: layer_SMMUSDSiteTiles_1},
-            {label: "LACounty_Aerial", layer: layer_LACounty_Aerial_0},]
+            {label: "LACounty_Aerial (Post-Palisades Fire)", layer: layer_LACounty_AerialPostPalisadesFire_1, radioGroup: 'bm' },
+            {label: "LACounty_Aerial (2025)", layer: layer_LACounty_Aerial2025_0, radioGroup: 'bm' },]
         var lay = L.control.layers.tree(null, overlaysTree,{
             //namedToggle: true,
             //selectorBack: false,
@@ -776,6 +776,6 @@
   refresh();
 })();
 </script>
-<!-- ===== End custom additions ===== -->		
+<!-- ===== End custom additions ===== -->	
     </body>
 </html>
