@@ -13,8 +13,8 @@
         <link rel="stylesheet" href="css/leaflet.photon.css">
         <style>
         #map {
-            width: 2935px;
-            height: 1162px;
+            width: 2797px;
+            height: 1240px;
         }
         </style>
         <title></title>
@@ -54,7 +54,7 @@
         }
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[34.009753814551665,-118.49126727798216],[34.01360703953508,-118.47968649014354]]);
+        }).fitBounds([[34.00965931558234,-118.4923436365553],[34.01443586292274,-118.47950579539686]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -775,6 +775,16 @@
 
   refresh();
 })();
+// Aerials: Jan '25 west of -118.73, Jul '26 east of it
+  {
+    const split = -118.73;
+    layer_LACounty_Aerial2025_0.options.bounds =
+      L.latLngBounds([33.28, -118.96], [34.84, split]);
+    layer_LACounty_AerialPostPalisadesFire_1.options.bounds =
+      L.latLngBounds([33.28, split], [34.84, -117.63]);
+    layer_LACounty_Aerial2025_0.redraw();
+    layer_LACounty_AerialPostPalisadesFire_1.redraw();
+  }
 </script>
 <!-- ===== End custom additions ===== -->	
     </body>
